@@ -1,0 +1,28 @@
+title: Keyboard-layout typing-speed comparison
+question: Does layout B change my median transcription speed relative to layout A?
+outcome:
+  name: transcription speed
+  unit: words per minute
+  measurement_schedule: one five-minute passage at 18:00 daily
+baseline:
+  duration: 7 days
+  procedure: use layout A under the same measurement schedule
+intervention:
+  conditions:
+    - layout A
+    - layout B
+  schedule: one assigned layout per day for 20 days
+randomization:
+  used: true
+  method: balanced shuffled blocks of four days
+  sequence_generated_before_start: true
+washout:
+  used: false
+  rationale: layouts are reset between sessions; learning carryover will be reported as a limitation
+missing_data_plan: retain the assigned day, mark it missing, and do not substitute another day
+stopping_rule: stop after 20 intervention days or a keyboard failure preventing seven consecutive sessions
+confounders:
+  - prior typing practice that day
+  - keyboard hardware change
+analysis_plan: compare condition medians and plot every daily observation in assigned order
+notes: This example is deliberately non-medical.

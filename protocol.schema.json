@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ProtocolLint N-of-1 protocol",
+  "type": "object",
+  "required": ["title", "question", "outcome", "baseline", "intervention", "randomization", "washout", "missing_data_plan", "stopping_rule", "confounders", "analysis_plan"],
+  "properties": {
+    "title": {"type": "string", "minLength": 1},
+    "question": {"type": "string", "minLength": 1},
+    "outcome": {
+      "type": "object",
+      "required": ["name", "unit", "measurement_schedule"]
+    },
+    "baseline": {
+      "type": "object",
+      "required": ["duration", "procedure"]
+    },
+    "intervention": {
+      "type": "object",
+      "required": ["conditions", "schedule"]
+    },
+    "randomization": {
+      "type": "object",
+      "required": ["used", "method", "sequence_generated_before_start"]
+    },
+    "washout": {
+      "type": "object",
+      "required": ["used", "rationale"]
+    },
+    "missing_data_plan": {"type": "string", "minLength": 1},
+    "stopping_rule": {"type": "string", "minLength": 1},
+    "confounders": {"type": "array"},
+    "analysis_plan": {"type": "string", "minLength": 1}
+  }
+}
